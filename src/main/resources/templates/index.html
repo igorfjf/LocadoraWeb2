@@ -1,0 +1,43 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Locadora - Dashboard</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">🎬 <span class="brand">Locadora</span></div>
+      <nav class="main-nav">
+        <a th:href="@{/}" class="nav-link active">Início</a>
+        <a th:href="@{/clientes}" class="nav-link">Clientes</a>
+        <a th:href="@{/filmes}" class="nav-link">Filmes</a>
+        <a th:href="@{/emprestimos}" class="nav-link">Empréstimos</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container main-content">
+    <section class="hero card">
+      <h1>Bem-vindo à Locadora</h1>
+      <p class="muted">Painel de controle — gerencie clientes, filmes e empréstimos.</p>
+      <div class="cards-row">
+        <div class="stat-card">
+          <div class="stat-title">Clientes</div>
+          <div class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Filmes</div>
+          <div class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Empréstimos Ativos</div>
+          <div class="stat-value">0</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">Projeto Integrador UC15 — Locadora Refatorada</div></footer>
+</body>
+</html>

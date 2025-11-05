@@ -1,0 +1,13 @@
+com\igorfjf\locadoraweb\controller\ClienteController.class
+com\igorfjf\locadoraweb\controller\FilmeController.class
+com\igorfjf\locadoraweb\model\Cliente.class
+com\igorfjf\locadoraweb\service\FilmeService.class
+com\igorfjf\locadoraweb\service\ClienteService.class
+com\igorfjf\locadoraweb\service\EmprestimoService.class
+com\igorfjf\locadoraweb\model\Emprestimo.class
+com\igorfjf\locadoraweb\repository\FilmeRepository.class
+com\igorfjf\locadoraweb\repository\EmprestimoRepository.class
+com\igorfjf\locadoraweb\LocadoraWebApplication.class
+com\igorfjf\locadoraweb\repository\ClienteRepository.class
+com\igorfjf\locadoraweb\controller\EmprestimoController.class
+com\igorfjf\locadoraweb\model\Filme.class

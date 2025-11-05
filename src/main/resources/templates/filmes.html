@@ -1,0 +1,44 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Filmes</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><div class="logo">🎬 <span class="brand">Locadora</span></div>
+  <nav class="main-nav"><a th:href="@{/}" class="nav-link">Início</a><a th:href="@{/clientes}" class="nav-link">Clientes</a><a th:href="@{/filmes}" class="nav-link active">Filmes</a><a th:href="@{/emprestimos}" class="nav-link">Empréstimos</a></nav></div></header>
+
+  <main class="container main-content">
+    <div class="grid-2">
+      <section class="card form-section">
+        <h2>Novo Filme</h2>
+        <form th:action="@{/filmes/salvar}" method="post" id="formFilme">
+          <label>Título</label>
+          <input type="text" name="titulo" required>
+          <label>Categoria</label>
+          <input type="text" name="categoria" required>
+          <label>Ano</label>
+          <input type="number" name="ano" required>
+          <label>Sinopse</label>
+          <textarea name="sinopse" rows="4"></textarea>
+          <div class="form-actions"><button class="btn primary" type="submit">Cadastrar</button><button type="button" class="btn" id="limparFilme">Limpar</button></div>
+        </form>
+        <p class="feedback" id="mensagemFilme"></p>
+      </section>
+
+      <section class="card table-section">
+        <h2>Filmes Cadastrados</h2>
+        <div class="table-actions"><input id="filtroFilme" placeholder="Pesquisar por título..."/></div>
+        <table class="data-table"><thead><tr><th>Título</th><th>Categoria</th><th>Ano</th><th>Sinopse</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr th:each="f : ${filmes}"><td th:text="${f.titulo}">Título</td><td th:text="${f.categoria}">Categoria</td><td th:text="${f.ano}">Ano</td><td th:text="${f.sinopse}">Sinopse</td><td><a th:href="@{'/filmes/excluir/' + ${f.id}}" class="small">Excluir</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <a class="back-link" th:href="@{/}">← Voltar</a>
+  </main>
+  <footer class="site-footer"><div class="container">Projeto Integrador UC15 — Locadora Refatorada</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Empréstimos</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><div class="logo">🎬 <span class="brand">Locadora</span></div>
+  <nav class="main-nav"><a th:href="@{/}" class="nav-link">Início</a><a th:href="@{/clientes}" class="nav-link">Clientes</a><a th:href="@{/filmes}" class="nav-link">Filmes</a><a th:href="@{/emprestimos}" class="nav-link active">Empréstimos</a></nav></div></header>
+
+  <main class="container main-content">
+    <div class="grid-2">
+      <section class="card form-section">
+        <h2>Novo Empréstimo</h2>
+        <form th:action="@{/emprestimos/salvar}" method="post" id="formEmprestimo">
+          <label>Cliente</label>
+          <select name="cliente" th:field="*{cliente}" required>
+            <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nome}">Cliente</option>
+          </select>
+          <label>Filme</label>
+          <select name="filme" th:field="*{filme}" required>
+            <option th:each="f : ${filmes}" th:value="${f.id}" th:text="${f.titulo}">Filme</option>
+          </select>
+          <label>Data de Devolução</label>
+          <input type="date" name="dataDevolucao" required>
+          <div class="form-actions"><button class="btn primary" type="submit">Registrar</button><button type="button" class="btn" id="limparEmp">Limpar</button></div>
+        </form>
+        <p class="feedback" id="mensagemEmp"></p>
+      </section>
+
+      <section class="card table-section">
+        <h2>Empréstimos Ativos</h2>
+        <div class="table-actions"><input id="filtroEmp" placeholder="Pesquisar por cliente ou filme..."/></div>
+        <table class="data-table"><thead><tr><th>Cliente</th><th>Filme</th><th>Devolução</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr th:each="e : ${emprestimos}"><td th:text="${e.cliente.nome}">Cliente</td><td th:text="${e.filme.titulo}">Filme</td><td th:text="${e.dataDevolucao}">Data</td><td><a th:href="@{'/emprestimos/excluir/' + ${e.id}}" class="small">Excluir</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <a class="back-link" th:href="@{/}">← Voltar</a>
+  </main>
+  <footer class="site-footer"><div class="container">Projeto Integrador UC15 — Locadora Refatorada</div></footer>
+</body>
+</html>
